@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adhvit inovation</title>
+  <meta name="description" content="Adhvit Nextgen Solutions specializes in customized healthcare IT, software development, and business automation services." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="image/main logo.png" type="image/png">
+
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+     <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors/fonts/spacing --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e5898', // Existing main blue
+                        'secondary-blue': '#29a2c3', // Existing light blue
+                        'service-blue-bg': '#0065A8',
+                        'product-brown-bg': '#6F2C00',
+                        'nav-text': '#3e4857', // New color for all navigation links (per user request)
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 150vh;
+            background-color: #f7f9fc;
+        }
+
+        /* --- Desktop Mega Menu Styles (Hover transition) --- */
+        /*
+            We set a high z-index and use opacity/transform for smooth transition.
+            Top is set to 100% of the containing element (the nav bar) to drop below it.
+        */
+        .mega-menu {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            transform: translateY(-10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 40; /* Retaining z-index */
+            top: 100%; /* Position right below the nav bar */
+        }
+
+        .mega-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        /* --- Mobile Menu Styles (Height transition) --- */
+        #mobile-menu-content {
+            /* Max-height is dynamically controlled by JS for smooth open/close */
+            transition: max-height 0.3s ease-in-out; 
+            overflow-y: hidden; /* Start hidden */
+            max-height: 0;
+        }
+        
+        #mobile-menu-content.open {
+            overflow-y: auto; /* Allow scrolling when open */
+            /* max-height will be set by JS on open */
+        }
+        
+    </style>
+</head>
+<body onload="lucide.createIcons()">
+
+    <!-- Main Navigation Bar (sticky, high z-index, contains the overlays) --><nav id="main-nav" class="bg-white shadow-lg fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Main Nav Content (The visible strip) --><div class="flex justify-between items-center py-5">
+                <!-- Single Logo Placeholder --><a href="index.html" class="flex items-center">
+                    <img src="image/main logo.png" alt="Adhvit Innovations" class="h-10 w-auto">
+                </a>
+
+                <!-- Desktop Nav Links and CTA (Updated text colors) --><div class="hidden lg:flex items-center space-x-8">
+                    <div class="flex items-center space-x-6">
+                        <!-- Home link uses nav-text for base color, hover:text-primary-blue for hover -->
+                        <a href="index.html" class="text-nav-text hover:text-primary-blue font-medium transition duration-150 ease-in-out rounded-full py-2 px-4">Home</a>
+                        <!-- About link uses nav-text for base color, hover:text-primary-blue for hover -->
+                        <a href="about.html" class="text-nav-text hover:text-primary-blue font-medium transition duration-150 ease-in-out rounded-full py-2 px-4">About</a>
+                        
+                        <!-- Services Link (Mega-Menu Trigger 1) --><div id="services-link-container" class="relative group">
+                            <!-- Link text color changes to nav-text, hover color remains group-hover:text-service-blue-bg -->
+                            <a href="all-service.html" id="services-link" class="flex items-center font-semibold transition duration-150 ease-in-out rounded-full py-2 px-4 text-nav-text group-hover:text-service-blue-bg">
+                                Services
+                                <i data-lucide="chevron-down" class="ml-1 h-4 w-4 transform transition-transform duration-300 group-hover:rotate-180"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Products Link (Mega-Menu Trigger 2) --><div id="products-link-container" class="relative group">
+                            <!-- Link text color changes to nav-text, hover color remains group-hover:text-product-brown-bg -->
+                            <a href="all projects.html" id="products-link" class="flex items-center font-semibold transition duration-150 ease-in-out rounded-full py-2 px-4 text-nav-text group-hover:text-product-brown-bg">
+                                Projects
+                                <i data-lucide="chevron-down" class="ml-1 h-4 w-4 transform transition-transform duration-300 group-hover:rotate-180"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Get in touch link uses nav-text for base color, hover:text-primary-blue for hover -->
+                        <a href="getintouch.html" class="text-nav-text hover:text-primary-blue font-medium transition duration-150 ease-in-out rounded-full py-2 px-4">Get in touch</a>
+                        <!-- Career link uses nav-text for base color, hover:text-primary-blue for hover -->
+                        <a href="career.html" class="text-nav-text hover:text-primary-blue font-medium transition duration-150 ease-in-out rounded-full py-2 px-4">Career</a>
+                        <a href="case-study.html" class="text-nav-text hover:text-primary-blue font-medium transition duration-150 ease-in-out rounded-full py-2 px-4">SIRA case study</a>
+                    </div>
+                    
+                    <!-- CTA Button --><!-- CTA Button -->
+<button
+  class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-full shadow-md transition duration-200 ease-in-out transform hover:scale-[1.02]"
+  onclick="window.location.href='getintouch.html';">
+  Request for demo
+</button>
+
+                </div>
+
+                <!-- Mobile Menu Button --><div class="lg:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-blue" aria-controls="mobile-menu-content" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-lucide="menu" id="menu-icon" class="block h-6 w-6"></i>
+                        <i data-lucide="x" id="close-icon" class="hidden h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu (Visible on smaller screens) --><div class="lg:hidden">
+                <!-- 
+                    OPENED NAVBAR: Applying py-5 (20px top/bottom padding) to the inner container
+                    of the mobile menu to ensure it "hugs" its content.
+                --><div  id="mobile-menu-content"
+  class="max-h-screen h-screen overflow-y-auto transition-all duration-300 ease-in-out">
+                    <div class="px-4 py-5 space-y-4 sm:px-6"> <!-- This div gets the py-5 for content hugging --><a href="index.html" class="block px-4 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Home</a>
+                        <a href="about.html" class="block px-4 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">About</a>
+                        
+                        <!-- Mobile Services Dropdown (Spacing adjusted) --><div id="mobile-services-container">
+                            <button id="mobile-services-toggle" class="w-full text-left flex items-center justify-between px-4 py-2 rounded-md text-base font-medium text-primary-blue hover:bg-gray-100">
+                                Services
+                                <i data-lucide="chevron-down" class="h-5 w-5 transform transition-transform duration-300"></i>
+                            </button>
+                            <!-- Services Sub-links for Mobile (Line/Border retained for Services) --><div id="mobile-services-links" class="pl-6 pr-4 py-4 space-y-4 border-l-2 border-gray-200 hidden">
+                                <!-- Items use mobile hover colors --><a href="custom-application.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Customized mobile application</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We build secure, flexible healthcare apps that streamline hospital operations.</p>
+                                </a>
+                                <a href="Integrated-solutions.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Integrated solutions</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We enable secure healthcare data integration with automated, reliable interoperability.</p>
+                                </a>
+                                <a href="mobile-application-development.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Mobile app development</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We create scalable hospital apps for seamless, high-performance cross-platform experiences.</p>
+                                </a>
+                                <a href="data-migration.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Data migration</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We deliver secure, seamless hospital data migration with minimal operational disruption.</p>
+                                </a>
+                                <a href="application-testing.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Application Testing</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We ensure secure, reliable hospital systems through rigorous manual and automated testing.</p>
+                                </a>
+                                <a href="IT-infrastructure.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">IT- Infrastructure</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We design and manage robust hospital IT infrastructure that ensures secure connectivity, high system availability, and seamless integration across devices and platforms.</p>
+                                </a>
+                                <a href="ITA.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Implementation, training and acceptance</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">We implement and support hospital IT infrastructure with seamless integration, validation, and ongoing reliability.</p>
+                                </a>
+                                <a href="Training-healthcare.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Training for our healthcare solutions</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">Our expert-led hospital IT training programs use LMS for easy course creation, tracking, and quick system adoption across teams.</p>
+                                </a>
+                                <a href="website-dev.html" class="block p-2 rounded-md hover:bg-service-blue-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-primary-blue group-hover:text-white">Website development</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white"> We create high-performance website with intuitive UX and secure, scalable architecture tailored for healthcare organizations.</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Products Dropdown (Spacing adjusted) --><div id="mobile-products-container">
+                            <button id="mobile-products-toggle" class="w-full text-left flex items-center justify-between px-4 py-2 rounded-md text-base font-medium text-orange-500 hover:bg-gray-100">
+                                Products
+                                <i data-lucide="chevron-down" class="h-5 w-5 transform transition-transform duration-300"></i>
+                            </button>
+                            <!-- Products Sub-links for Mobile (Line/Border is removed here, as per your earlier instruction) --><div id="mobile-products-links" class="pl-6 pr-4 py-4 space-y-4 hidden">
+                                <!-- Items use mobile hover colors --><a href="HMIS.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Hospital management information system</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">Integrated hospital IT platform streamlines operations, secures data, and enhances care.
+</p>
+                                </a>
+                                <a href="document-management.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Document management</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">EDMS secures healthcare documents, streamlines management, and boosts efficiency.</p>
+                                </a>
+                                <a href="digital-opd.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Digital OPD/ICU</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">Digital queue management speeds up visits and improves hospital flow.</p>
+                                </a>
+                                <a href="RIS.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">LIS/RIS</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">LIS and RIS automate labs, radiology, and hospital data integration.</p>
+                                </a>
+                                <a href="PAC.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">PACs</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white"> PACS secures imaging, enabling fast access and system integration.</p>
+                                </a>
+                                <a href="material-management.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Material-management system</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">Inventory tools automate stock tracking and optimize hospital supplies.</p>
+                                </a>
+                                <a href="HRMS.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">HRMS</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">HRMS automates HR tasks, boosting efficiency and engagement.</p>
+                                </a>
+                                <a href="quality-managment-system.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Quality managment system</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">QMS supports quality, safety, and ongoing care improvement in hospitals.</p>
+                                </a>
+                                <a href="Telemedicine.html" class="block p-2 rounded-md hover:bg-product-brown-bg group transition duration-200">
+                                    <h5 class="text-sm font-semibold text-orange-500 group-hover:text-white">Telemedicine</h5>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2 group-hover:text-white">Telemedicine provides secure, real-time remote care and monitoring.</p>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="getintouch.html" class="block px-4 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Get in touch</a>
+                        <a href="career.html" class="block px-4 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Career</a>
+
+<div class="pt-4">
+  <button
+    class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-full shadow-md transition duration-200 ease-in-out"
+    onclick="window.location.href='getintouch.html';"
+  >
+    Request for demo
+  </button>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- IMPORTANT: Mega Menu Overlays are still children of the <nav> but positioned absolutely -->
+        
+        <!-- Mega Menu Overlay 1 (SERVICES) --><div id="services-mega-menu-overlay" class="mega-menu absolute w-full left-0 bg-white shadow-xl z-40 border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <!-- Services Grid --><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-12">
+                    
+                    <!-- Individual Service Item (Hover background: service-blue-bg) --><a href="custom-application.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Customized mobile application
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           We build secure, flexible healthcare apps that streamline hospital operations.
+                        </p>
+                    </a>
+
+                    <!-- Service 2 --><a href="Integrated-solutions.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Integrated solutions
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                          We enable secure healthcare data integration with automated, reliable interoperability.
+                        </p>
+                    </a>
+
+                    <!-- Service 3 --><a href="mobile-application-development.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Mobile app development
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                            We create scalable hospital apps for seamless, high-performance cross-platform experiences.
+                        </p>
+                    </a>
+
+                    <!-- Service 4 --><a href="data-migration.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Data migration
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                            We deliver secure, seamless hospital data migration with minimal operational disruption.
+                        </p>
+                    </a>
+
+                    <!-- Service 5 --><a href="application-testing.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Application Testing
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                          We ensure secure, reliable hospital systems through rigorous manual and automated testing.
+                        </p>
+                    </a>
+
+                    <!-- Service 6 --><a href="IT-infrastructure.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            IT- Infrastructure
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           We implement and support hospital IT infrastructure with seamless integration, validation, and ongoing reliability.
+                        </p>
+                    </a>
+
+                    <!-- Service 7 --><a href="ITA.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Implementation, training and acceptance
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           We implement and support hospital IT infrastructure with seamless integration, validation, and ongoing reliability.
+                        </p>
+                    </a>
+
+                    <!-- Service 8 --><a href="Training-healthcare.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Training for our healthcare solutions
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           Our expert-led hospital IT training programs use LMS for easy course creation, tracking, and quick system adoption across teams.
+                        </p>
+                    </a>
+
+                    <!-- Service 9 --><a href="website-dev.html" class="block group hover:bg-service-blue-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-primary-blue group-hover:text-white flex justify-between items-start">
+                            Website development
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                          We create high-performance website with intuitive UX and secure, scalable architecture tailored for healthcare organizations.
+                        </p>
+                    </a>
+                </div>
+                <!-- End Services Grid --><!-- Tagline and CTA at the bottom -->
+                
+            </div>
+        </div>
+        <!-- End Mega Menu Overlay 1 (SERVICES) --><!-- Mega Menu Overlay 2 (PRODUCTS) --><div id="products-mega-menu-overlay" class="mega-menu absolute w-full left-0 bg-white shadow-xl z-40 border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <!-- Products Grid --><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-12">
+                    
+                    <!-- Individual Product Item (Hover background: product-brown-bg) --><a href="HMIS.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            Hospital Management Information System
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                            Integrated hospital IT platform streamlines operations, secures data, and enhances care.
+                        </p>
+                    </a>
+
+                    <!-- Product 2 --><a href="document-management.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            Document Management
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           EDMS secures healthcare documents, streamlines management, and boosts efficiency.
+                        </p>
+                    </a>
+
+                    <!-- Product 3 --><a href="digital-opd.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            Digital OPD / ICU
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           Digital queue management speeds up visits and improves hospital flow.
+                        </p>
+                    </a>
+
+                    <!-- Product 4 --><a href="RIS.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            LIS/RIS
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                            LIS and RIS automate labs, radiology, and hospital data integration.
+                        </p>
+                    </a>
+
+                    <!-- Product 5 --><a href="PAC.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            PACs
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           PACS secures imaging, enabling fast access and system integration.
+                        </p>
+                    </a>
+
+                    <!-- Product 6 --><a href="material-management.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            Material managment system
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           Inventory tools automate stock tracking and optimize hospital supplies.
+                        </p>
+                    </a>
+
+                    <!-- Product 7 --><a href="HRMS.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            HRMS
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                           HRMS automates HR tasks, boosting efficiency and engagement.
+                        </p>
+                    </a>
+
+                    <!-- Product 8 --><a href="quality-managment-system.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                           quality-managment-system
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                            QMS supports quality, safety, and ongoing care improvement in hospitals.
+                        </p>
+                    </a>
+
+                    <!-- Product 9 --><a href="Telemedicine.html" class="block group hover:bg-product-brown-bg p-4 rounded-lg transition duration-200">
+                        <h4 class="text-lg font-semibold text-orange-500 group-hover:text-white flex justify-between items-start">
+                            Telemedicine
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </h4>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed group-hover:text-white">
+                          Telemedicine provides secure, real-time remote care and monitoring.      </p>
+                    </a>
+                </div>
+              
+                <!-- CTA Button -->
+
+            </div>
+        </div>
+        <!-- End Mega Menu Overlay 2 (PRODUCTS) -->
+    </nav>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // The script is now wrapped in a function that executes after the 'load' event,
+        // which includes the icons being created via onload="lucide.createIcons()"
+        window.addEventListener('load', () => {
+            const nav = document.getElementById('main-nav');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenuContent = document.getElementById('mobile-menu-content');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            const servicesToggle = document.getElementById('mobile-services-toggle');
+            const servicesLinks = document.getElementById('mobile-services-links');
+            const productsToggle = document.getElementById('mobile-products-toggle');
+            const productsLinks = document.getElementById('mobile-products-links');
+
+            // --- Mobile Menu Toggle Logic (Main) ---
+            const toggleMobileMenu = () => {
+                const isOpen = mobileMenuContent.classList.toggle('open');
+                
+                if (isOpen) {
+                    // Open the menu: set max-height to its scroll height
+                    // We add a small buffer (e.g., 20px) to ensure the content fully fits during transition
+                    mobileMenuContent.style.maxHeight = (mobileMenuContent.scrollHeight + 20) + "px"; 
+                    menuIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'true');
+                    
+                    // Collapse any sub-menus if the main menu is opened
+                    if (!servicesLinks.classList.contains('hidden')) {
+                         // Pass false to prevent recalculation during main open
+                         toggleSubMenu(servicesToggle, servicesLinks, false); 
+                    }
+                    if (!productsLinks.classList.contains('hidden')) {
+                         // Pass false to prevent recalculation during main open
+                         toggleSubMenu(productsToggle, productsLinks, false); 
+                    }
+
+                } else {
+                    // Close the menu: set max-height back to 0
+                    mobileMenuContent.style.maxHeight = '0';
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                }
+            };
+            
+            // Re-calculate max-height on resize if the menu is open, for responsiveness
+            const handleResize = () => {
+                if (mobileMenuContent.classList.contains('open')) {
+                    mobileMenuContent.style.maxHeight = (mobileMenuContent.scrollHeight + 20) + "px"; // Add buffer
+                }
+            };
+            
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+            window.addEventListener('resize', handleResize);
+
+
+            // --- Mobile Sub-Menu Toggle Logic ---
+            const toggleSubMenu = (button, linksContainer, shouldRecalculate = true) => {
+                // FIX: Target the SVG element directly using querySelector. 
+                // Since Lucide replaces the <i> tag with an <svg>, we look for the SVG.
+                const icon = button.querySelector('svg'); 
+                const isHidden = linksContainer.classList.toggle('hidden');
+                
+                if (!icon) {
+                    // This error is less likely now, but we keep the check for robustness
+                    console.error("Icon (SVG) element not found in the mobile sub-menu button.");
+                    return; 
+                }
+
+                if (!isHidden) {
+                    // Open sub-menu: Rotate icon down (using transform on the SVG element)
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    // Close sub-menu: Rotate icon up
+                    icon.style.transform = 'rotate(0deg)';
+                }
+
+                // Re-calculate main menu height if needed (it is needed if called independently)
+                if (mobileMenuContent.classList.contains('open') && shouldRecalculate) {
+                    // Force DOM recalculation before reading scrollHeight
+                    linksContainer.offsetHeight; 
+                    
+                    // Small delay ensures the transition works smoothly for the main container
+                    setTimeout(() => {
+                        mobileMenuContent.style.maxHeight = (mobileMenuContent.scrollHeight + 20) + "px";
+                    }, 50);
+                }
+            };
+
+            servicesToggle.addEventListener('click', () => toggleSubMenu(servicesToggle, servicesLinks));
+            productsToggle.addEventListener('click', () => toggleSubMenu(productsToggle, productsLinks));
+
+
+            // --- Desktop Mega Menu Logic ---
+            const serviceLinkContainer = document.getElementById('services-link-container');
+            const serviceMegaMenu = document.getElementById('services-mega-menu-overlay');
+            const productLinkContainer = document.getElementById('products-link-container');
+            const productMegaMenu = document.getElementById('products-mega-menu-overlay');
+
+            let activeTimeout = null;
+            let currentActiveMenu = null;
+
+            const activateMenu = (menu) => {
+                // Close the other menu if it's open
+                if (currentActiveMenu && currentActiveMenu !== menu) {
+                    currentActiveMenu.classList.remove('active');
+                }
+                menu.classList.add('active');
+                currentActiveMenu = menu;
+            };
+
+            const deactivateMenu = (menu) => {
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                    if (currentActiveMenu === menu) {
+                        currentActiveMenu = null;
+                    }
+                }
+            };
+
+            const setupHoverListeners = (container, menu) => {
+                container.addEventListener('mouseenter', () => {
+                    clearTimeout(activeTimeout);
+                    if (window.innerWidth >= 1024) { // Only run on desktop
+                        activateMenu(menu);
+                    }
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    activeTimeout = setTimeout(() => {
+                        deactivateMenu(menu);
+                    }, 200); // Small delay before closing
+                });
+
+                menu.addEventListener('mouseenter', () => {
+                    clearTimeout(activeTimeout); // Keep open while hovering over the menu content
+                });
+
+                menu.addEventListener('mouseleave', () => {
+                    activeTimeout = setTimeout(() => {
+                        deactivateMenu(menu);
+                    }, 200); // Close when leaving the menu content
+                });
+            };
+
+            setupHoverListeners(serviceLinkContainer, serviceMegaMenu);
+            setupHoverListeners(productLinkContainer, productMegaMenu);
+            
+            // Close mega menus if screen size goes below lg (mobile view)
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 1024) {
+                    deactivateMenu(serviceMegaMenu);
+                    deactivateMenu(productMegaMenu);
+                }
+            });
+        });
+    </script>
+  <!-- ========================= HEADER SECTION ========================= -->
+  <section class="hero-section">
+          <div class="hero-left">
+        <h1>
+          Healthcare IT Solutions That Solve Real Problems
+        </h1>
+        <p>Adhvit Innovation helps healthcare providers manage patient data securely, automate workflows, and integrate systems seamlessly, so your team can focus on what matters most.</p>
+        <div class="hero-btns">
+          <a href="getintouch.html" class="demo-btn">Request For Demo</a>
+          <a href="all-service.html" class="ghost-btn">Explore services</a>
+        </div>
+    </div>
+    <div class="hero-right">
+<div class="hero">
+  <img src="image/desktophero.png" alt="Hero" class="hero-img desktop">
+  <img src="image/mobilehero.png" alt="Hero" class="hero-img mobile">
+</div>
+
+      </div>
+    </div>
+  </section>
+
+ <!-- ====== TRUSTED CLIENTS CAROUSEL SECTION (FULL WIDTH) ====== -->
+<section class="trusted-clients-section">
+  <h2>Our Trusted Clients</h2>
+  <div class="carousel-viewport">
+    <div class="carousel-track" id="carousel-track">
+      <img src="image/Frame 202.png" alt="Client 1">
+      <img src="image/Kipl.png" alt="Kipl">
+      <img src="image/D Y Patil.png" alt="DY Patil">
+      <img src="image/Healingway.png" alt="Healingway">
+      <img src="image/Jupiter.png" alt="Jupiter">
+      <img src="image/Tata.png" alt="Tata">
+      <img src="image/Christ.png" alt="Christ">
+      <img src="image/Jeevan.png" alt="Jeevan">
+      <img src="image/Synergy.png" alt="Synergy">
+      <img src="image/Snmed.png" alt="Sunmed">
+      <img src="image/Star synergy.png" alt="Star-synergy">
+      <img src="image/Sanjveen.png" alt="Sanjveen">
+      <img src="image/Shantilal.png" alt="Shantial">
+      <img src="image/Sevsadan.png" alt="Sevsadan">
+      <img src="image/Tata chemical.png" alt="Tata chemical">
+     <img src="image/New era.png" alt="New era">
+     <img src="image/Midheal grp of hospital.png" alt="Midheal grp of hospital">
+    </div>
+  </div>
+</section>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  const track = document.getElementById('carousel-track');
+  // Duplicate ALL logos for looping
+  track.innerHTML += track.innerHTML;
+});
+</script>
+
+<!-- ======================= PROJECT FEATURE SECTION ======================= -->
+<section class="project-feature-section">
+  <div class="project-card-outer">
+    <div class="project-card-imagewrap">
+      <img id="project-img" class="project-card-image" src="image/projectlaptop.png" alt="Hospital Management System">
+    </div>
+    <div class="project-card-content">
+      <h2 class="project-card-title" id="project-title">Hospital Management system</h2>
+      <p class="project-card-desc" id="project-desc">
+        We deliver an integrated platform to manage all hospital operations—medical, administrative, financial, and legal—making patient data secure, accessible, and easy to coordinate among care teams, while boosting efficiency and accuracy.
+      </p>
+      <ul class="project-card-features" id="project-features"></ul>
+      <button class="project-card-btn" id="project-btn">Request Demo</button>
+    </div>
+  </div>
+  <div class="project-card-indicators">
+    <button class="custom-arrow left-arrow" id="project-prev">
+      <img src="image/Left-arrow.png" alt="Previous" />
+    </button>
+    <div id="project-indicators" class="indicator-dots"></div>
+    <button class="custom-arrow right-arrow" id="project-next">
+      <img src="image/Left-arrow.png" alt="Next" style="transform: scaleX(-1);" />
+    </button>
+  </div>
+</section>
+
+<script>
+const projects = [
+  {
+    img: 'image/HMIS.png',
+    title: 'Hospital Management Information System (HMIS)',
+    desc: 'A comprehensive platform designed to centralize patient information and automate all major clinical and administrative workflows. It enhances communication, speeds up processes, and provides real-time insights to improve hospital-wide efficiency.',
+    features: [
+      'Patient registration, admission and discharge management',
+      'Appointment scheduling and queue management',
+      'Integrated billing and insurance processing',
+      'Real-time reporting and analytics dashboards',
+      'Inter-department communication and workflow automation',
+      'Compliance and audit trail management'
+    ],
+    btn: 'Request Demo',
+    link: 'HMIS.html'
+  },
+  {
+    img: 'image/Document management system.png',
+    title: 'Document Management System (DMS)',
+    desc: 'A secure digital repository that stores and organizes all hospital documents for quick access and better workflow control. It reduces paperwork and improves operational efficiency with digital approvals and version tracking.',
+    features: [
+      'Centralized document storage',
+      'Version control and audit history',
+      'Advanced document search and filtering',
+      'Digital signatures and approval workflows',
+      'Secure access control and role-based permissions'
+    ],
+    btn: 'Request Demo',
+    link: 'document-management.html'
+  },
+  {
+    img: 'image/digital opd.png',
+    title: 'Digital OPD & ICU',
+    desc: 'A streamlined system that manages OPD patient registration, consultations, and billing in a unified flow. It boosts patient satisfaction by reducing wait time and ensures real-time monitoring for ICU patients.',
+    features: [
+      'Electronic medical records (EMR)',
+      'Medication tracking and e-prescriptions',
+      'Treatment history and care plans',
+      'Real-time vitals monitoring (ICU)',
+      'Alerts and notifications for critical updates'
+    ],
+    btn: 'Request Demo',
+    link: 'digital-opd.html'
+  },
+  {
+    img: 'image/Lis.png',
+    title: 'LIS/RIS',
+    desc: 'A fully integrated laboratory and radiology workflow automation system. It ensures faster turnaround, fewer errors, and seamless integration with hospital systems and diagnostic devices.',
+    features: [
+      'Test order management and sample tracking (LIS)',
+      'Barcode-based identification',
+      'Radiology appointment scheduling (RIS)',
+      'Modality worklist management',
+      'Automated result reporting',
+      'Quality control and calibration tracking'
+    ],
+    btn: 'Request Demo',
+    link: 'RIS.html'
+  },
+  {
+    img: 'image/Pacs.png',
+    title: 'PACS',
+    desc: 'A centralized system for storing, retrieving, and sharing medical images securely. It provides instant access to high-quality DICOM images, improving diagnostic accuracy and collaboration.',
+    features: [
+      'DICOM-compliant image archiving',
+      'Web-based viewer with annotations',
+      'Modality worklist integration',
+      'Structured radiology reporting',
+      'Image sharing with clinicians',
+      'Secure cloud-based backup'
+    ],
+    btn: 'Request Demo',
+    link: 'PAC.html'
+  },
+  {
+    img: 'image/material management.png',
+    title: 'Material Management System',
+    desc: 'A centralized platform that helps organizations efficiently plan, track, and control material movement across procurement, storage, and distribution. It ensures availability, reduces wastage, and improves traceability.',
+    features: [
+      'Real-time stock visibility',
+      'Batch and lot tracking',
+      'Automated low-stock alerts',
+      'Multi-warehouse management',
+      'Vendor and purchase order tracking',
+      'Expiry and consumption analytics'
+    ],
+    btn: 'Request Demo',
+    link: 'material-management.html'
+  },
+  {
+    img: 'image/hrms.png',
+    title: 'HRMS (Human Resource Management System)',
+    desc: 'A unified HR solution that simplifies workforce administration including attendance, payroll, and shift scheduling. It improves staff coordination, reduces manual work, and ensures smooth HR operations.',
+    features: [
+      'Employee database and credential tracking',
+      'Attendance and leave management',
+      'Shift scheduling and roster planning',
+      'Payroll processing and salary slips',
+      'Training and development tracking',
+      'Performance appraisals and reviews'
+    ],
+    btn: 'Request Demo',
+    link: 'HRMS.html'
+  },
+  {
+    img: 'image/quality and patient saftey.png',
+    title: 'Quality & Patient Safety System',
+    desc: 'A system designed to enhance patient safety by improving incident reporting, audits, and compliance tracking. It helps hospitals maintain standards through continuous quality improvement.',
+    features: [
+      'Incident reporting and tracking',
+      'Quality metrics dashboard',
+      'Compliance monitoring tools',
+      'Root cause analysis',
+      'Policy and SOP management',
+      'Patient feedback tracking'
+    ],
+    btn: 'Request Demo',
+    link: 'quality-management-system.html'
+  },
+  {
+    img: 'image/telemedice.png',
+    title: 'Telemedicine',
+    desc: 'A secure telehealth platform enabling real-time online consultations and remote patient follow-ups. It expands healthcare access and integrates seamlessly with existing EMR systems.',
+    features: [
+      'HD video consultation',
+      'Appointment scheduling',
+      'E-prescriptions',
+      'Secure chat and messaging',
+      'Integration with EMR systems',
+      'Patient history and records access'
+    ],
+    btn: 'Request Demo',
+    link: 'Telemedicine.html'
+  }
+];
+
+let current = 0;
+const imgEl = document.getElementById('project-img');
+const titleEl = document.getElementById('project-title');
+const descEl = document.getElementById('project-desc');
+const featuresEl = document.getElementById('project-features');
+const btnEl = document.getElementById('project-btn');
+const prevBtn = document.getElementById('project-prev');
+const nextBtn = document.getElementById('project-next');
+const indicators = document.getElementById('project-indicators');
+const outerCard = document.querySelector('.project-card-outer');
+
+function showProject(idx) {
+  current = idx;
+  const p = projects[idx];
+  imgEl.src = p.img;
+  imgEl.alt = p.title;
+  titleEl.textContent = p.title;
+  descEl.textContent = p.desc;
+  btnEl.textContent = p.btn;
+  featuresEl.innerHTML = p.features.map(feature => `<li>${feature}</li>`).join('');
+  btnEl.onclick = () => window.location.href = p.link;
+  indicators.innerHTML = projects.map((_, i) =>
+    `<span class="dot${i === idx ? ' active' : ''}" onclick="showProject(${i});equalizeCardHeight();"></span>`
+  ).join('');
+  prevBtn.disabled = (idx === 0);
+  nextBtn.disabled = (idx === projects.length - 1);
+  setTimeout(equalizeCardHeight, 0);
+}
+
+function getMaxProjectCardHeight() {
+  let maxHeight = 0;
+  const tempWrap = document.createElement('div');
+  tempWrap.style.position = 'absolute';
+  tempWrap.style.top = '-9999px';
+  tempWrap.style.left = '-9999px';
+  tempWrap.style.visibility = 'hidden';
+  tempWrap.style.width = outerCard.offsetWidth + 'px';
+  document.body.appendChild(tempWrap);
+
+  projects.forEach((p) => {
+    const tempCard = outerCard.cloneNode(true);
+    tempCard.querySelector('#project-img').src = p.img;
+    tempCard.querySelector('#project-img').alt = p.title;
+    tempCard.querySelector('#project-title').textContent = p.title;
+    tempCard.querySelector('#project-desc').textContent = p.desc;
+    tempCard.querySelector('#project-features').innerHTML = p.features.map(feature => `<li>${feature}</li>`).join('');
+    tempCard.querySelector('#project-btn').textContent = p.btn;
+    tempWrap.appendChild(tempCard);
+    tempCard.style.height = 'auto';
+    const h = tempCard.offsetHeight;
+    if (h > maxHeight) maxHeight = h;
+    tempWrap.removeChild(tempCard);
+  });
+
+  document.body.removeChild(tempWrap);
+  return maxHeight;
+}
+
+function equalizeCardHeight() {
+  if(window.innerWidth <= 768) {
+    outerCard.style.height = 'auto';
+    return;
+  }
+  const maxHeight = getMaxProjectCardHeight();
+  outerCard.style.height = maxHeight + 'px';
+}
+
+if (prevBtn && nextBtn) {
+  prevBtn.onclick = () => showProject(current - 1);
+  nextBtn.onclick = () => showProject(current + 1);
+  showProject(0);
+}
+
+document.addEventListener('DOMContentLoaded', equalizeCardHeight);
+window.addEventListener('resize', equalizeCardHeight);
+</script>
+
+  <!-- About Section -->
+ <section class="about-section">
+  <div class="about-card">
+    <h2>Who are we</h2>
+    <p>
+At Adhvit Innovation, we know that running a healthcare facility means dealing with mountains of data and it shouldn't slow you down. We build integrated software platforms that consolidate patient records, automate repetitive administrative tasks, and safeguard sensitive information. Whether you're managing a small clinic or overseeing a large hospital network across 8+ countries, our solutions help your team spend less time wrestling with fragmented systems and more time delivering quality patient care.</p>   
+  <a href="about.html">
+  <button class="sec-btn">Know more</button>
+</a>
+
+</div>
+  <div class="about-image"><img src="image/about-logo.png" alt="adhvitinnovations logo"></div>
+</section>
+
+<!-- cretification -->
+ <section class="certificate">
+<div class="certificate-title">
+  <h2>
+    We are also certified by
+  </h2>
+</div>
+<div class="certificate-image">
+  <img src="image/ISO 27001.png" alt="ISO 27001">
+  <img src="image/ISO 27701.png" alt="ISO 27701">
+  <img src="image/ISO 9001.png" alt="ISO 9001">
+</div>
+ </section>
+
+<section class="services">
+    <h2 class="service-heading">Our services</h2>
+    <section class="services-section">
+        <div class="card-grid">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Customized mobile application home.png" alt="customized mobile application" class="icon">
+                        <h3>Customized mobile application</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We build custom applications that streamline your daily operations, enhance system flexibility, reduce security vulnerabilities, and provide reliable long-term support. Our expertise spans web platforms, mobile apps, desktop software, data analytics dashboards, and AI-powered solutions—each crafted precisely to address your unique business challenges efficiently, scalably, securely, and with unmatched quality—helping your enterprise stay agile, competitive, and ready for continuous growth in a fast-changing market while ensuring adaptability and innovation at every stage.</p>
+                        <a href="custom-application.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Integrated solution home.png" alt="Integrated-solutions" class="icon">
+                        <h3>Integrated Solutions</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Our integration solutions connect seamlessly with third-party systems and medical equipment, enabling secure, automated data flow with minimal manual effort. We connect laboratory instruments, diagnostic imaging devices, and enterprise platforms like Tally and SAP BI through robust APIs. This ensures accurate data synchronization, faster decision-making, and consistent vendor support throughout implementation, improving operational efficiency and supporting business growth with scalable, compliant, and future-ready integrations.</p>
+                        <a href="Integrated-solutions.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Mobile app development home.png" alt="mobile-application-development" class="icon">
+                        <h3>Mobile application development</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We build scalable mobile applications for both iOS and Android that fully leverage native device capabilities while ensuring consistent performance across all platforms using frameworks such as Xamarin and Ionic. Our end-to-end services include strategic consulting, detailed business analysis, intuitive UI/UX design, native or hybrid app development, and rigorous quality testing—ensuring your application is reliable, high-performing, and fully prepared for your users.</p>
+                        <a href="mobile-application-development.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Data migration home.png" alt="Data migration" class="icon">
+                        <h3>Data migration</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We simplify complex data migration by preparing, transforming, and securely transferring critical information across systems. Migrating files, applications, operating systems, databases, data lakes, or datacenters, we ensure seamless transitions, accurate synchronization, and minimal disruption to your operations for successful outcomes.</p>
+                        <a href="data-migration.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Applicatoin testing.png" alt="Application testing" class="icon">
+                        <h3>Application Testing</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We deliver comprehensive application testing services to ensure your software is reliable, secure, and ready for users. Using manual and automated testing methodologies across SDLC, Agile, and Spiral frameworks, we identify defects early, speed development, reduce costs, and maintain quality. Our testing guarantees customer satisfaction, security, seamless recovery, consistent performance, and operational resilience while optimizing resources, lowering maintenance costs, and strengthening your business competitiveness.</p>
+                        <a href="application-testing.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/It infrastructure home.png" alt="IT infrastructure" class="icon">
+                        <h3>IT Infrastructure</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>With deep expertise in the healthcare domain, we deliver SIRA HIS—a comprehensive, fully integrated hospital management solution designed to empower hospitals, nursing homes, clinics, diagnostic centers, pharmacies, and healthcare stakeholders. It unifies medical, administrative, financial, and imaging operations while ensuring quality, patient safety, reduced errors, effective infection control, optimized costs, and data-driven decision-making across the entire healthcare ecosystem.</p>
+                        <a href="IT-infrastructure.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/ITA home.png" alt="Service Icon 7" class="icon">
+                        <h3>Implementaion, Training & Acceptance Support</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We ensure seamless software integration into your workflows through structured implementation methodologies such as Waterfall, Agile, and Hybrid approaches. Our services include comprehensive training, rigorous testing, user acceptance validation, and strategic partnerships with technology vendors and system integrators—delivering end-to-end implementations that support your business flawlessly.</p>
+                        <a href="ITA.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Training for healthcare home.png" alt="Service Icon 8" class="icon">
+                        <h3>Training for our Healthcare Solution</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We deliver comprehensive training programs with expert instructors and modern Learning Management Systems (LMS) that empower employees at all levels. Our solutions simplify course creation, user management, assessments, and real-time progress tracking to ensure effective software adoption organization-wide.</p>
+                        <a href="Training-healthcare.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image/Website development home.png" alt="Service Icon 9" class="icon">
+                        <h3>Website development</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>We build sophisticated web applications for seamless user experiences and high performance. Our solutions—from enterprise dashboards to customer portals—streamline operations, boost productivity, and support strategic goals with secure, scalable architecture.</p>
+                        <a href="website-dev.html" class="demo-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+<script>
+    // --- Height Calculation Logic (Unchanged) ---
+    function setCardHeight(card) {
+        const back = card.querySelector('.flip-card-back');
+        
+        back.style.position = 'relative';
+        back.style.opacity = '0';
+        const backHeight = back.offsetHeight;
+        back.style.position = 'absolute';
+        back.style.opacity = '1';
+        
+        card.style.height = `${backHeight}px`;
+        card.querySelector('.flip-card-inner').style.height = `${backHeight}px`;
+    }
+
+    // --- Flip Interaction Logic (Corrected to handle hint removal) ---
+    function handleCardFlip(event) {
+        const card = event.currentTarget;
+
+        // Prevent flipping if a link is clicked
+        if (event.target.tagName.toLowerCase() === 'a' || event.target.classList.contains('demo-btn')) {
+            event.stopPropagation();
+            return;
+        }
+
+        card.classList.toggle('flipped');
+        
+        // Remove the hint flip (critical for the mobile interaction)
+        card.classList.remove('hint-flipped'); 
+        
+        setCardHeight(card);
+    }
+    
+    // --- IntersectionObserver for Mobile Scroll Hint ---
+    function setupScrollHint() {
+        // Only run this observer on mobile/small screens (<= 600px)
+        if (window.innerWidth > 600) {
+            // If the observer exists, disconnect it on desktop view
+            if (window.cardObserver) {
+                window.cardObserver.disconnect();
+                window.cardObserver = null;
+            }
+            return;
+        }
+
+        const cards = document.querySelectorAll('.flip-card');
+        
+        // Disconnect previous observer instances to prevent duplicates on resize
+        if (window.cardObserver) {
+            window.cardObserver.disconnect();
+        }
+
+        const options = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the card is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                const card = entry.target;
+                
+                if (entry.isIntersecting) {
+                    // Apply hint flip if not already fully flipped
+                    if (!card.classList.contains('flipped')) {
+                        card.classList.add('hint-flipped');
+                    }
+                } else {
+                    // Remove hint flip when scrolling away (if not fully flipped)
+                    if (!card.classList.contains('flipped')) {
+                        card.classList.remove('hint-flipped');
+                    }
+                }
+            });
+        }, options);
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+        
+        window.cardObserver = observer; // Store for global access/reset
+    }
+
+    // --- Initialization and Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const flipCards = document.querySelectorAll('.flip-card'); 
+        
+        flipCards.forEach(card => {
+            // 1. Initial height calculation
+            setCardHeight(card);
+            
+            // 2. Add click handler
+            card.addEventListener('click', handleCardFlip);
+        });
+        
+        // 3. Setup scroll hint on load
+        setupScrollHint(); 
+
+        // 4. Recalculate heights and re-setup observer on resize
+        window.addEventListener('resize', () => {
+            flipCards.forEach(setCardHeight);
+            setupScrollHint(); 
+        });
+    });
+</script>
+
+    <!-- Case study -->
+ <section class="about-section">
+  <div class="case-desc">
+    <h2>Case study of our product</h2>
+    <!-- --------- Case Study Card Section --------- -->
+<div class="case-study-card">
+  <div class="case-card-inner">
+    <div class="case-image-area">
+      <img src="image/case-study.png" alt="Sira portal screenshot">
+    </div>
+    <div class="case-study-content">
+      <h3 class="case-title">SIRA</h3>
+      <p class="case-desc">SIRA unifies hospital operations—patient records, billing, lab workflows, and administration—into one secure digital platform. By eliminating data silos and reducing manual errors, it empowers healthcare teams to deliver better care while improving overall operational efficiency by up to 40%.</p>
+    </div>
+  <a href="case-study.html"><img src="image/service-arrow.png" alt="link"></a>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-new">
+  <div class="footer-new-main">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="image/main logo.png" alt="Logo" class="footer-logo-img" />
+        <span class="footer-brand-name">Adhvit Innovations</span>
+      </div>
+      <p class="footer-brand-desc">
+        Adhvit Innovations is a premium software development company with a strong focus on delivering exceptional applications and creating innovative products
+      </p>
+      <div class="footer-contact-row">
+        <span class="footer-contact-item">
+          <!-- Phone Icon SVG -->
+          <svg width="20" height="20" fill="#F36F21" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.23c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1C13.08 21.5 3.5 11.92 3.5 3A1 1 0 0 1 4.5 2h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.23 1.01l-2.2 2.2z"/></svg>
+          <span>(022) 46083369</span>
+        </span>
+        <span class="footer-contact-item">
+          <!-- Email Icon SVG -->
+          <svg width="20" height="20" fill="#F36F21" viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM20 8l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span><a href="mailto:info@adhvitinnovations.com">info@adhvitinnovations.com</a></span>
+        </span>
+      </div>
+    </div>
+    <!-- Links columns -->
+    <div class="footer-links-row">
+      <div class="footer-links-col">
+        <h4>Quick Link</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="getintouch.html">Get in touch</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="terms.html">Term of service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="custom-application.html">Customized mobile app</a></li>
+          <li><a href="mobile-application-development.html">Mobile app development</a></li>
+          <li><a href="website-dev.html">Web Development</a></li>
+          <li><a href="Integrated-solutions.html">Integrated Solution</a></li>
+          <li><a href="data-migration.html">Data migration</a></li>
+          <li><a href="application-testing.html">Application Testing</a></li>
+          <li><a href="ITA.html">Implementation, Training & Acceptance Support</a></li>
+          <li><a href="Training-healthcare.html">Training for healthcare</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="HMIS.html">HMIS</a></li>
+          <li><a href="document-management.html">Document Management</a></li>
+          <li><a href="digital-opd.html">Digital OPD / ICU</a></li>
+          <li><a href="RIS.html">LS / RIS</a></li>
+          <li><a href="PAC.html">PACS</a></li>
+          <li><a href="material-management.html">Material Management system</a></li>
+          <li><a href="HRMS.html">HRMS</a></li>
+          <li><a href="quality-managment-system.html">Quality and patient safety</a></li>
+          <li><a href="Telemedicine.html">Tele Medicine</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Divider line -->
+  <div class="footer-divider"></div>
+  <!-- Address/locations row -->
+  <div class="footer-addresses-row">
+    <div class="footer-address-block">
+      <span class="footer-address-title">Mumbai</span>
+      <span class="footer-address-info">808, A Wing, Centrum Business Square, Road No. 16, Wagale Estate, Thane(W)-400604, Mumbai, India.</span>
+    </div>
+    <span class="footer-address-divider"></span>
+    <div class="footer-address-block">
+      <span class="footer-address-title">Hyderabad</span>
+      <span class="footer-address-info">1st Floor, Khaitar House, Rajivgandhi Nagar, Kukatpally, Hyderabad-500 072. Telangana.</span>
+    </div>
+    <span class="footer-address-divider"></span>
+    <div class="footer-address-block">
+      <span class="footer-address-title">Africa</span>
+      <span class="footer-address-info">604, 6th Floor, Kimathi Street Nairobi, Kenya</span>
+    </div>
+    <span class="footer-address-divider"></span>
+    <div class="footer-address-block">
+      <span class="footer-address-title">UAE</span>
+      <span class="footer-address-info">Dubai Silicon Oasis, DDP, Building A2, Dubai, United Arab Emirates</span>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-new-bar">
+    © 2023 Copyright <span class="footer-brand-highlight">Adhvit Innovations</span>, All Rights Reserved
+  </div>
+</footer>
+</body>
+</html>
